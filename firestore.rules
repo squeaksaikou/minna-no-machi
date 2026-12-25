@@ -1,6 +1,6 @@
 // みんなの町 用の Firestore ルール(追加用ブロック)
 // 既存のルールの match /databases/{database}/documents { ... } の中に、
-// 下の2つの match ブロックを追加してください(既存のルールは消さないでください)。
+// 下の7つの match ブロックを追加してください(既存のルールは消さないでください)。
 //
 //   match /townPlayers/{uid} {
 //     allow read: if true;
@@ -18,4 +18,52 @@
 //       && request.resource.data.text is string
 //       && request.resource.data.text.size() <= 80;
 //     allow update, delete: if false;
+//   }
+//   match /townInvites/{inviteId} {
+//     allow read: if request.auth != null
+//       && (resource.data.fromId == request.auth.uid || resource.data.toId == request.auth.uid);
+//     allow create: if request.auth != null
+//       && request.resource.data.fromId == request.auth.uid;
+//     allow update: if request.auth != null
+//       && resource.data.toId == request.auth.uid
+//       && request.resource.data.fromId == resource.data.fromId
+//       && request.resource.data.toId == resource.data.toId;
+//     allow delete: if false;
+//   }
+//   match /townDirectChats/{chatId} {
+//     allow read: if request.auth != null
+//       && (resource.data.fromId == request.auth.uid || resource.data.toId == request.auth.uid);
+//     allow create: if request.auth != null
+//       && request.resource.data.fromId == request.auth.uid
+//       && request.resource.data.text is string
+//       && request.resource.data.text.size() <= 80;
+//     allow update, delete: if false;
+//   }
+//   match /townCalls/{callId} {
+//     allow read: if request.auth != null
+//       && (resource.data.fromId == request.auth.uid || resource.data.toId == request.auth.uid);
+//     allow create: if request.auth != null
+//       && request.resource.data.fromId == request.auth.uid;
+//     allow update: if request.auth != null
+//       && (resource.data.fromId == request.auth.uid || resource.data.toId == request.auth.uid)
+//       && request.resource.data.fromId == resource.data.fromId
+//       && request.resource.data.toId == resource.data.toId;
+//     allow delete: if false;
+//   }
+//   match /townIce/{iceId} {
+//     allow read: if request.auth != null
+//       && (resource.data.fromId == request.auth.uid || resource.data.toId == request.auth.uid);
+//     allow create: if request.auth != null
+//       && request.resource.data.fromId == request.auth.uid;
+//     allow update, delete: if false;
+//   }
+//   match /townFriends/{friendId} {
+//     allow read: if request.auth != null
+//       && (resource.data.fromId == request.auth.uid || resource.data.toId == request.auth.uid);
+//     allow create: if request.auth != null
+//       && request.resource.data.fromId == request.auth.uid;
+//     allow update: if request.auth != null
+//       && (resource.data.fromId == request.auth.uid || resource.data.toId == request.auth.uid);
+//     allow delete: if request.auth != null
+//       && (resource.data.fromId == request.auth.uid || resource.data.toId == request.auth.uid);
 //   }
