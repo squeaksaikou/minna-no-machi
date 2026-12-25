@@ -1,0 +1,21 @@
+// みんなの町 用の Firestore ルール(追加用ブロック)
+// 既存のルールの match /databases/{database}/documents { ... } の中に、
+// 下の2つの match ブロックを追加してください(既存のルールは消さないでください)。
+//
+//   match /townPlayers/{uid} {
+//     allow read: if true;
+//     allow create, update: if request.auth != null && request.auth.uid == uid
+//       && request.resource.data.name is string
+//       && request.resource.data.name.size() <= 12
+//       && request.resource.data.color is string
+//       && request.resource.data.color.size() <= 9;
+//     allow delete: if false;
+//   }
+//   match /townChats/{chatId} {
+//     allow read: if true;
+//     allow create: if request.auth != null
+//       && request.resource.data.playerId == request.auth.uid
+//       && request.resource.data.text is string
+//       && request.resource.data.text.size() <= 80;
+//     allow update, delete: if false;
+//   }
